@@ -92,3 +92,10 @@ footer img { animation: breeze 10s ease-in-out infinite; }
   .flower-bl { animation: wind-bottom 16s ease-in-out infinite; }
 }
 html { scroll-behavior: auto; }
+/* ========= شاشة الدخول ========= */
+.gate { width: 100%; border: 0; font: inherit; color: var(--ink); cursor: pointer; }
+.gate span { display: block; }
+.gate-names { font-family: var(--script); font-size: clamp(40px, 11vw, 80px); line-height: 1.7; white-space: nowrap; }
+.gate-hint { margin-top: 18px; color: var(--muted); font-size: 16px; animation: pulse 1.8s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+body:has(.gate) :is(.music-btn, .music-hint) { display: none; }
