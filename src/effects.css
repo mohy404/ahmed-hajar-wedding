@@ -1,0 +1,94 @@
+/* ========= كتابة الآية ========= */
+.loader { display: flex; place-items: initial; }
+.loader-body { margin: auto; width: 100%; max-width: 1100px; padding: 24px 12px; }
+.ayah { font-size: clamp(17.5px, min(5.4vw, 6.4vh), 47px); min-height: 1em; }
+.word { display: inline-block; animation-name: write; animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes write {
+  from { clip-path: inset(-40% -6px -40% 110%); opacity: .2; color: var(--gold); }
+  60%  { opacity: 1; color: var(--gold); }
+  to   { clip-path: inset(-40% -6px -40% -6px); opacity: 1; color: var(--ink); }
+}
+
+/* ========= حركة الورد الهادية ========= */
+.flower { animation: bloom 2.2s cubic-bezier(.2,.7,.2,1) both, sway 9s ease-in-out 2.2s infinite; will-change: translate, rotate, scale; }
+.flower-bl { animation: bloom 2.2s cubic-bezier(.2,.7,.2,1) .25s both, sway-b 11s ease-in-out 2.45s infinite; }
+@keyframes bloom { from { opacity: 0; scale: .82; rotate: -7deg; } to { opacity: 1; scale: 1; rotate: 0deg; } }
+@keyframes sway {
+  0%, 100% { translate: 0 0; rotate: 0deg; scale: 1; }
+  25% { translate: -5px 7px; rotate: 2deg; scale: 1.025; }
+  50% { translate: -2px 11px; rotate: .4deg; scale: 1.05; }
+  75% { translate: 3px 5px; rotate: -1.6deg; scale: 1.02; }
+}
+@keyframes sway-b {
+  0%, 100% { translate: 0 0; rotate: 0deg; scale: 1; }
+  30% { translate: 6px -8px; rotate: 2.2deg; scale: 1.04; }
+  55% { translate: 2px -4px; rotate: -.6deg; scale: 1.015; }
+  80% { translate: -1px -9px; rotate: -1.8deg; scale: 1.045; }
+}
+.story .corner { transform-origin: bottom left; animation: breeze 8s ease-in-out infinite; }
+footer img { animation: breeze 10s ease-in-out infinite; }
+@keyframes breeze { 0%, 100% { rotate: -2.5deg; scale: 1; } 50% { rotate: 2.5deg; scale: 1.05; } }
+
+/* ========= زر الموسيقى ========= */
+.music-btn { position: fixed; z-index: 40; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom));
+  width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--gold); background: var(--green); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 3px; box-shadow: 0 8px 22px #1b3b2f40; }
+.music-btn i { width: 3px; height: 6px; border-radius: 3px; background: #f4eeda; }
+.music-btn.on i { animation: eq .9s ease-in-out infinite alternate; }
+.music-btn i:nth-child(2) { animation-delay: -.5s; }
+.music-btn i:nth-child(3) { animation-delay: -.2s; }
+.music-btn i:nth-child(4) { animation-delay: -.7s; }
+@keyframes eq { to { height: 20px; } }
+.music-hint { position: fixed; z-index: 40; left: 74px; bottom: max(25px, env(safe-area-inset-bottom)); padding: 6px 14px; border-radius: 99px;
+  background: var(--card); border: 1px solid var(--line); color: var(--muted); font-size: 12px; pointer-events: none; }
+
+/* ========= التجاوب مع الشاشات ========= */
+.hero h1 { font-size: clamp(44px, 13vw, 92px); white-space: nowrap; }
+.unit { width: clamp(58px, 18vw, 96px); height: clamp(82px, 22vw, 102px); border-radius: clamp(16px, 5vw, 24px); }
+.unit b { font-size: clamp(27px, 8vw, 38px); }
+.countdown { gap: clamp(3px, 1.6vw, 19px); }
+.toast { bottom: 80px; }
+
+@media (min-width: 801px) and (max-width: 1000px) {
+  .story { padding-bottom: 96px; }
+  .story .corner { width: 120px; }
+}
+@media (max-width: 900px) {
+  .closing { grid-template-columns: 1fr; }
+}
+@media (max-width: 380px) {
+  .hero { padding-inline: 8px; }
+  .hero .flower { width: 125px; }
+  h2 { font-size: 28px; }
+  .info { gap: 20px 8px; padding: 26px 10px; }
+  .program, .story { padding-inline: 16px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .flower, .hero .flower, .loader .flower { width: 130px; }
+  .hero h1 { font-size: 52px; }
+  .loader-body { padding-block: 10px; }
+  .spinner { width: 44px; height: 44px; margin-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flower, .story .corner, footer img, .music-btn.on i { animation: none; }
+  .word { animation-duration: 1ms !important; }
+}
+/* ========= حركة الورد (أوضح وأنعم) ========= */
+.flower, .flower-bl { will-change: transform; backface-visibility: hidden; }
+.flower-tr { transform-origin: 100% 0; animation: appear 1.8s ease both, wind-top 6s ease-in-out infinite; }
+.flower-bl { transform-origin: 0 100%; animation: appear 1.8s ease .25s both, wind-bottom 7s ease-in-out infinite; }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wind-top {
+  0%, 100% { transform: translate(7%, -7%) rotate(-3.5deg) scale(1.04); }
+  50%      { transform: translate(5%, -5%) rotate(3.5deg) scale(1.11); }
+}
+@keyframes wind-bottom {
+  0%, 100% { transform: translate(-7%, 7%) rotate(3.5deg) scale(1.04); }
+  50%      { transform: translate(-5%, 5%) rotate(-3.5deg) scale(1.11); }
+}
+/* حتى لو الجهاز مفعّل "تقليل الحركة": حركة أهدى بدل ما تقف */
+@media (prefers-reduced-motion: reduce) {
+  .flower-tr { animation: wind-top 14s ease-in-out infinite; }
+  .flower-bl { animation: wind-bottom 16s ease-in-out infinite; }
+}
+html { scroll-behavior: auto; }
